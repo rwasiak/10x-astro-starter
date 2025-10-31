@@ -13,15 +13,20 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
 ### Faza 1: Proof of Concept (POC)
 
 1. Onboarding
-   - Jednorazowy ekran zbierający: płeć, wiek, rodzaj nałogu, główne wyzwalacze, motywacje do rzuczenia palenia.
+   - Jednorazowy ekran zbierający: płeć, wiek, rodzaj nałogu, główne wyzwalacze, motywacje do rzucenia palenia.
 2. Ekran główny
    - Ultraminimalistyczny interfejs z jednym centralnym przyciskiem interwencji.
 3. Konwersacja z AI
-   - Po naciśnięciu przycisku uruchamia się chat z AI.
-   - AI działa na podstawie system prompcie i 10–15 scenariuszy zgodnych z CBT.
+   - Po naciśnięciu przycisku uruchamia się chat z AI. (Faza Chatu)
+   - AI działa na podstawie system prompt i 10–15 scenariuszy zgodnych z CBT. (Faza Chatu)
+   - AI sugeruje uzytkownikowi wykonanie działania zastępczego (Koniec Chatu)
+   - Pole chatu zostaje zablokowane, uzytkownik nie prowadzi juz konwersacji z AI, moze tylko przejrzec całą rozmowę.
 4. Pętla feedbacku
-   - Po interwencji użytkownik odpowiada na pytanie "Czy udało się przezwyciężyć głód?" (Tak/Nie).
-   - Możliwość wskazania lub dodania nowego wyzwalacza.
+   - Po zakończeniu chatu, pojawia się nowy moduł UI, który pokazuje uzytkownikowi instrukcję wykonania działania zastępczego
+   - Ponizej instrukcji znajduje się pytanie "Czy udało się przezwyciężyć głód?" (Tak/Nie).
+   - Możliwość wskazania lub dodania nowego wyzwalacza (opcjonalne dla uzytkownika) - w formie modala
+   - Zamknięcie modala resetuje UI do ekranu głównego (punkt 2).
+   - Pętla feedbacku aktywna jest maksymalnie przez 5 minut. Jeśli w tym czasie uzytkownik nie odpowie na pytanie o przezwyciezenie głodu i tym samym nie zamknię pętli feedbacku, zostanie ona zamknięta automatycznie (powrót do punkt 2).
 
 ### Faza 2: Minimum Viable Product (MVP)
 
@@ -61,17 +66,25 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - Po kliknięciu otwiera się chat z AI.
   - AI odpowiada zgodnie ze scenariuszami CBT w czasie <3 s.
   - AI dopasowuje odpowiedź do profilu uzytkownika w zaleznosci od płci, wieku, rodzaju nałogu i jego motywacji rzucenia palenia.
+  - Interwencja (Faza Chatu) kończy się, gdy AI wyśle ostatnią wiadomość zawierającą instrukcję (działanie zastępcze).
+  - Natychmiast po ostatniej wiadomości AI, pole do wpisywania tekstu w czacie jest blokowane, a historia rozmowy pozostaje widoczna dla użytkownika.
+  - Aplikacja natychmiast uruchamia moduł "Pętli feedbacku" (zdefiniowany w US-003).
 
 - ID: US-003 (POC)
-  Tytuł: Feedback po interwencji
-  Opis: Jako użytkownik chcę odpowiedzieć, czy interwencja była skuteczna i wskazać wyzwalacz (nowy lub istniejący).
+  Tytuł: Wykonanie ćwiczenia i Pętla Feedbacku
+  Opis: Jako użytkownik, po otrzymaniu instrukcji od AI, chcę móc ją wykonać i natychmiast ocenić jej skuteczność.
   Kryteria akceptacji:
 
-  - Po zakończeniu rozmowy pojawia się pytanie Tak/Nie.
-  - Możliwość wyboru istniejącego lub dodania nowego wyzwalacza.
-  - Dane są zapisywane w profilu.
+  - Moduł jest uruchamiany automatycznie po zakończeniu US-002 (zablokowaniu chatu).
+  - Moduł US-002 zostaje zwinięty (ale nadal dostępny dla uzytkownika), a moduł Pętli Feedback zajmuje od teraz główny obszar ekranu
+  - Moduł wyświetla użytkownikowi powtórzoną instrukcję działania zastępczego (tę samą, którą podała AI).
+  - Poniżej instrukcji widoczne jest pytanie "Czy udało się przezwyciężyć głód?" z przyciskami [Tak] / [Nie].
+  - Po kliknięciu "Tak" lub "Nie", użytkownikowi wyświetla się opcjonalny modal do wskazania lub dodania nowego wyzwalacza.
+  - Dane (odpowiedź Tak/Nie oraz ewentualny wyzwalacz) są zapisywane w profilu uzytkownika (konwersacja oznaczona jest sukcesem lub porazką).
+  - Moduł jest aktywny przez maksymalnie 5 minut. Jeśli użytkownik w tym czasie nie odpowie (np. opuści aplikację), moduł zamyka się automatycznie, a dane nie są zapisywane.
+  - Po poprawnym zamknięciu modala wyzwalaczy (lub po automatycznym 5-minutowym limicie czasu) aplikacja resetuje się do Ekranu Głównego (Moduł US-002).
 
-- ID: US-004.1 (POC)
+- ID: US-005 (POC)
   Tytuł: Uwierzytelnianie
   Opis: Jako użytkownik chcę się bezpiecznie zarejestrować / zalogować, aby chronić moje postępy.
   Kryteria akceptacji:
@@ -84,7 +97,7 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - Błędne dane logowania wyświetlają komunikat o nieprawidłowych danych
   - Sesja uzytkownika musi miec dlugi okres waznosci
 
-- ID: US-004.2 (POC)
+- ID: US-006 (POC)
   Tytuł: Ochrona danych
   Opis: Jako użytkownik chcę chronić moje dane.
   Kryteria akceptacji:
@@ -94,7 +107,7 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - Uzytkownik moze skasowac historię rozmów
   - Uzytkownik moze skasowac konto
 
-- ID: US-005 (MVP)
+- ID: US-007 (MVP)
   Tytuł: Dynamiczna personalizacja (MVP)
   Opis: Jako powracający użytkownik chcę, aby AI uwzględniała moje wcześniejsze wyzwalacze i motywacje.
   Kryteria akceptacji:
@@ -102,7 +115,7 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - AI korzysta z historii wyzwalaczy podczas rozmowy.
   - Profil / historia użytkownika aktualizuje się automatycznie po każdej sesji.
 
-- ID: US-006 (MVP)
+- ID: US-008 (MVP)
   Tytuł: Śledzenie kamieni milowych
   Opis: Jako użytkownik chcę widzieć moje postępy (np. 24h, 3 dni, tydzień bez palenia).
   Kryteria akceptacji:
@@ -110,7 +123,7 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - Automatyczne naliczanie czasu od ostatniej udanej interwencji.
   - Widoczność kamieni milowych w profilu.
 
-- ID: US-007 (MVP)
+- ID: US-009 (MVP)
   Tytuł: Powiadomienia event-based
   Opis: Jako użytkownik chcę otrzymywać spersonalizowane powiadomienia w reakcji na moje działania lub ich brak.
   Kryteria akceptacji:
@@ -118,7 +131,7 @@ Użytkownicy rzucający palenie najczęściej ulegają nałogowi w momencie nag�
   - Powiadomienia push przy osiągnięciu kamienia milowego.
   - Przypomnienia o braku aktywności przez >24h.
 
-- ID: US-008 (MVP)
+- ID: US-010 (MVP)
   Tytuł: Widget na ekran główny
   Opis: Jako użytkownik chcę mieć widget umożliwiający uruchomienie interwencji bez otwierania aplikacji.
   Kryteria akceptacji:
